@@ -3,7 +3,7 @@ from pathlib import Path
 
 import podcast_rss_md_converter
 
-TEMPLATE_FILE = "./templates/post_template.jinja"
+TEMPLATE_FILE = "./templates/hugo_post_template.jinja"
 RSS_FEED_FILE = Path("./tests/rss_test.xml").absolute().as_uri()
 OUTPUT_DIR_VALUE = "./test_output"
 
