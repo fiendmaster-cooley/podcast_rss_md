@@ -1,8 +1,8 @@
 +++
-date = "{{ item.time_published }}"
+date = "{{ item.published }}"
 draft = false
 title = "{{ item.title }}"
-tags = {{ item.tags or ""}}
+{% if item.tags %}tags={{ item.tags }}{%endif%}
 +++
 <div align="center">
     {% raw %}{{<audio {% endraw %} src="{{ item.enclosure }}">{% raw %}}}{% endraw %}

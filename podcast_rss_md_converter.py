@@ -12,7 +12,7 @@ from markdownify import markdownify as md
 RSS_ENTRY_FIELDS = [
     "title",
     "link",
-    "time_published",
+    "published",
     "author",
     "summary",
     "enclosure",  # podcast specific field
