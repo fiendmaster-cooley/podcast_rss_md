@@ -16,6 +16,7 @@ RSS_ENTRY_FIELDS = [
     "author",
     "summary",
     "enclosure",  # podcast specific field
+    "tags"
 ]
 
 
@@ -72,7 +73,7 @@ def get_posts_details(rssFeedURL=None):
                     temp[field] = getattr(entry, field, "")
                     if field == "summary":
                         temp[field] = md(temp[field])  # markdownify the description
-                    if field == "enclosure":
+                    elif field == "enclosure":
                         temp[field] = entry.enclosures[0].href
 
             except (ValueError, TypeError) as e:
