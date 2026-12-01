@@ -14,7 +14,7 @@ RSS_ENTRY_FIELDS = [
     "link",
     "time_published",
     "author",
-    "description",
+    "summary",
     "enclosure",  # podcast specific field
 ]
 
@@ -39,7 +39,9 @@ def create_file_name(post):
         unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
     )
     value = re.sub(r"[^\w\s-]", "", value.lower())
-    return re.sub(r"[-\s]+", "-", value).strip("-_")
+    value =  re.sub(r"[-\s]+", "-", value).strip("-_")
+    value = f"{value}.md"
+    return value
 
 
 def process_posts(template, posts, output_dir):
@@ -68,10 +70,10 @@ def get_posts_details(rssFeedURL=None):
             try:
                 for field in RSS_ENTRY_FIELDS:
                     temp[field] = getattr(entry, field, "")
-                    if field == "description":
+                    if field == "summary":
                         temp[field] = md(temp[field])  # markdownify the description
                     if field == "enclosure":
-                        temp[field] = entry.links[1]
+                        temp[field] = entry.enclosures[0].href
 
             except (ValueError, TypeError) as e:
                 print("Error", e)
@@ -83,9 +85,14 @@ def get_posts_details(rssFeedURL=None):
 
 
 def process(args):
+    """
+    TODO
+        convert this to an actual known object or
+        to named arguments.
+    """
     # convert template to path
     output_path = Path(args.output_dir)
-    if not output_path.exists or not output_path.is_dir:
+    if not output_path.exists() or not output_path.is_dir():
         print(
             "Output path must exist and be a directory. Create directory and try again."
         )
@@ -93,14 +100,19 @@ def process(args):
 
     # check feed url
     try:
-        urlparse(args.feed)
+        url = urlparse(args.feed)
+        result = all([url.scheme, url.path])
+        if not result:
+            raise(AttributeError())
+        # check to ensure the url works?
+
     except AttributeError:
         print("Feed url is not valid. Check argument and try again.")
         sys.exit(0)
 
     # validate template exists
     template_path = Path(args.template)
-    if not template_path.exists or not template_path.is_file:
+    if not template_path.exists() or not template_path.is_file():
         print("Template file must exist")
         sys.exit(0)
     print(f"Creating markdown files from:\t {args.feed}")
