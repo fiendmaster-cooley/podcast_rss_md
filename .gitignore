@@ -3,3 +3,6 @@
 __pycache__/
 venv/
 test_output/
+tests/__pycache__/
+tests/test_output/
+podcast_rss_md_converter/__pycache__/

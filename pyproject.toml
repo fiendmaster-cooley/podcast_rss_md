@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[tool.setuptools.packages.find]
+where = ["src/"]
+include = ["podcast_rss_md"]
+
+[tool.hatch.version]
+path = "src/podcast_rss_md/__about__.py"
+
+[tool.hatch.build]
+path="src/"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/podcast_rss_md"
+]
+
+[project]
+name = "podcast_rss_md"
+dynamic = ["version"]
+authors = [
+  { name="Paul E Cooley", email="paul@shadowpublications.com" },
+]
+description = "Reads an RSS feed with enclosures and creates Hugo static markdown files with their content."
+readme = "README.md"
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+
+
+dependencies = [
+    "beautifulsoup4",
+    "feedparser",
+    "feedparser-sgmllib",
+    "iniconfig",
+    "Jinja2",
+    "markdownify",
+    "MarkupSafe",
+    "packaging",
+    "pluggy",
+    "Pygments",
+    "pytest",
+    "soupsieve",
+    "typing_extensions",
+    "typer"
+]
+
+[project.scripts]
+podcast_rss_md = "podcast_rss_md.cli:main"
