@@ -53,9 +53,9 @@ The converter doesn't currently handle Hugo's [taxonomy](https://gohugo.io/conte
  "The Black: Outbreak",
  "The Black: Evolution",
  "The Black: Oceania"
-]
-...
-for x in book_names:
+]`
+`...`
+`for x in book_names:
     if post.title.find(x) != -1:
         temp["tags"] = [x]
 `
