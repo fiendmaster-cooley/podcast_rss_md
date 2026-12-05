@@ -6,3 +6,5 @@ test_output/
 tests/__pycache__/
 tests/test_output/
 podcast_rss_md_converter/__pycache__/
+env/
+src/podcast_rss_md/__pycache__/
