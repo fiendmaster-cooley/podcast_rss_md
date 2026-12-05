@@ -1,8 +1,29 @@
+"""
+Copyright (c) 2026 Paul E Cooley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
+
 import re
 import unicodedata
 from pathlib import Path
 from typing import Annotated
-import urllib
 from urllib.parse import urlparse
 
 import feedparser
@@ -129,13 +150,28 @@ class PodcastRSSMDConverter:
 
 def main(
     rss_feed: Annotated[
-        str, Argument(help="The RSS Feed with 'enclosure' elements to parse.", )
+        str,
+        Argument(
+            help="The RSS Feed with 'enclosure' elements to parse.",
+        ),
     ],
     jinja_template_file: Annotated[
-        Path, Argument(help="Jinja2 template to use for generating markdown.", file_okay=True, dir_okay=False, exists=True)
+        Path,
+        Argument(
+            help="Jinja2 template to use for generating markdown.",
+            file_okay=True,
+            dir_okay=False,
+            exists=True,
+        ),
     ],
     output_dir: Annotated[
-        Path, Argument(help="Existing directory to store generated markdown files.", file_okay=False, dir_okay=True, exists=True)
+        Path,
+        Argument(
+            help="Existing directory to store generated markdown files.",
+            file_okay=False,
+            dir_okay=True,
+            exists=True,
+        ),
     ],
 ):
 

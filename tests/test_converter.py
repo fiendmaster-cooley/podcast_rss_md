@@ -40,7 +40,7 @@ class TestConverter(unittest.TestCase):
             prc = PodcastRSSMDConverter(rss_feed_file, template_file, output_dir_value)
 
     def test_RSS_fail(self):
-        rss_feed_file = "me or something"
+        rss_feed_file = "me"
         with self.assertRaises(InvalidRSSFeedException):
             prc = PodcastRSSMDConverter(rss_feed_file, TEMPLATE_FILE, OUTPUT_DIR_VALUE)
 
