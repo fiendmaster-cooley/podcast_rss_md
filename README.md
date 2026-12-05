@@ -7,11 +7,11 @@ The converter is easily installed from the source code using [pipx](https://pipx
 
 ## Fields
 The following fields are populated by the converter:
-* __published__: Date/time the RSS entry was originally published
-* __title__: The RSS entry's title
-* __enclosure__: The URL pointing to the audio file used in the entry.
-* __author__: The entry's author field
-* __summary__: The summary field typically has HTML tags which are converted into Markdown.
+* `published`: Date/time the RSS entry was originally published
+* `title`: The RSS entry's title
+* `enclosure`: The URL pointing to the audio file used in the entry.
+* `author`: The entry's author field
+* `summary`: The summary field typically has HTML tags which are converted into Markdown.
 
  These are by no means the entire set of fields available via the FeedParser library, but are sufficient for most needs. You are more than welcome to add more fields and logic into the converter.
 
@@ -54,7 +54,9 @@ The converter doesn't currently handle Hugo's [taxonomy](https://gohugo.io/conte
  "The Black: Evolution",
  "The Black: Oceania"
 ]`
+
 `...`
+
 `for x in book_names:
     if post.title.find(x) != -1:
         temp["tags"] = [x]
