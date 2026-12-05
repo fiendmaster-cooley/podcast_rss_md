@@ -44,15 +44,15 @@ While [FeedParser](https://feedparser.readthedocs.io/en/latest/reference/) will 
 The converter doesn't currently handle Hugo's [taxonomy](https://gohugo.io/content-management/taxonomies/). I didn't want to make the entire utility specific for Hugo, but it's quite simple to add logic into the base converter to populate the taxonomies based on elements in the RSS Entry. In the case of Shadowpublications.com, I used simple parsing rules to populate these tags.
 
 `book_names = [
-    "An Ancient Trap",
-    "Sacculina",
-    "Neptune Scars",
-    "Kill Shelter",
-    "The Black",
-    "The Black: Arrival",
-    "The Black: Outbreak",
-    "The Black: Evolution",
-    "The Black: Oceania"
+"An Ancient Trap",
+"Sacculina",
+"Neptune Scars",
+"Kill Shelter",
+"The Black",
+"The Black: Arrival",
+"The Black: Outbreak",
+"The Black: Evolution",
+"The Black: Oceania"
 ]
 ...
 for x in book_names:
