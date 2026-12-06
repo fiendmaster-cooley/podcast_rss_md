@@ -49,17 +49,27 @@ class BadInitArgumentException(Exception):
 class InvalidRSSFeedException(BadInitArgumentException):
     pass
 
+
 class InvalidTemplatePathException(BadInitArgumentException):
     pass
+
 
 class InvalidOutputDirectoryException(BadInitArgumentException):
     pass
 
+
 class InvalidTagPathException(BadInitArgumentException):
     pass
 
+
 class PodcastRSSMDConverter:
-    def __init__(self, rss_feed:str, jinja_template_file:Path, output_dir:Path, tag_file:Path|None):
+    def __init__(
+        self,
+        rss_feed: str,
+        jinja_template_file: Path,
+        output_dir: Path,
+        tag_file: Path | None,
+    ):
         self.rss_feed = rss_feed
         self.jinja_template_file = jinja_template_file
         self.output_dir = output_dir
@@ -85,14 +95,13 @@ class PodcastRSSMDConverter:
         self.tag_list = []
 
         if tag_file:
-            if(tag_file.exists()):
-                with(open(tag_file)) as file_:
+            if tag_file.exists():
+                with open(tag_file) as file_:
                     self.tag_list = file_.readlines()
-                    print(self.tag_list)
             else:
-                raise InvalidTagPathException("Tag file must exist and be a valid file. Check path and try again.")
-
-
+                raise InvalidTagPathException(
+                    "Tag file must exist and be a valid file. Check path and try again."
+                )
 
     def get_template(self) -> Template:
         with open(self.jinja_template_file) as file_:
@@ -151,7 +160,7 @@ class PodcastRSSMDConverter:
                     temp["tags"] = []
                     for t in self.tag_list:
                         t = t.strip("\n")
-                        if temp['title'].find(t) != -1:
+                        if temp["title"].find(t) != -1:
                             temp["tags"].append(t)
 
                 except (ValueError, TypeError) as e:
@@ -161,7 +170,6 @@ class PodcastRSSMDConverter:
             return post_list
         else:
             raise ValueError("Can't parse an empty URL. Please provide a valid URL.")
-
 
 
 def main(
@@ -197,7 +205,7 @@ def main(
             dir_okay=False,
             exists=True,
         ),
-    ]=None,
+    ] = None,
 ):
 
     try:
