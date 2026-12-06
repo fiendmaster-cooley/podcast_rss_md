@@ -59,7 +59,7 @@ class InvalidTagPathException(BadInitArgumentException):
     pass
 
 class PodcastRSSMDConverter:
-    def __init__(self, rss_feed, jinja_template_file, output_dir, tag_file = None):
+    def __init__(self, rss_feed:str, jinja_template_file:Path, output_dir:Path, tag_file:Path|None):
         self.rss_feed = rss_feed
         self.jinja_template_file = jinja_template_file
         self.output_dir = output_dir
@@ -197,7 +197,7 @@ def main(
             dir_okay=False,
             exists=True,
         ),
-    ] = None,
+    ]=None,
 ):
 
     try:
