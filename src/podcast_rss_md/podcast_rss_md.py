@@ -29,7 +29,7 @@ from urllib.parse import urlparse
 import feedparser
 from jinja2 import Template
 from markdownify import markdownify as md
-from typer import Argument
+from typer import Argument, Option
 
 RSS_ENTRY_FIELDS = [
     "title",
@@ -38,7 +38,6 @@ RSS_ENTRY_FIELDS = [
     "author",
     "summary",
     "enclosure",  # podcast specific field
-    "tags",
 ]
 
 
@@ -50,17 +49,17 @@ class BadInitArgumentException(Exception):
 class InvalidRSSFeedException(BadInitArgumentException):
     pass
 
-
 class InvalidTemplatePathException(BadInitArgumentException):
     pass
-
 
 class InvalidOutputDirectoryException(BadInitArgumentException):
     pass
 
+class InvalidTagPathException(BadInitArgumentException):
+    pass
 
 class PodcastRSSMDConverter:
-    def __init__(self, rss_feed, jinja_template_file, output_dir):
+    def __init__(self, rss_feed, jinja_template_file, output_dir, tag_file = None):
         self.rss_feed = rss_feed
         self.jinja_template_file = jinja_template_file
         self.output_dir = output_dir
@@ -83,6 +82,17 @@ class PodcastRSSMDConverter:
             )
 
         self.template = self.get_template()
+        self.tag_list = []
+
+        if tag_file:
+            if(tag_file.exists()):
+                with(open(tag_file)) as file_:
+                    self.tag_list = file_.readlines()
+                    print(self.tag_list)
+            else:
+                raise InvalidTagPathException("Tag file must exist and be a valid file. Check path and try again.")
+
+
 
     def get_template(self) -> Template:
         with open(self.jinja_template_file) as file_:
@@ -138,6 +148,11 @@ class PodcastRSSMDConverter:
                             temp[field] = md(temp[field])  # markdownify the description
                         elif field == "enclosure":
                             temp[field] = entry.enclosures[0].href
+                    temp["tags"] = []
+                    for t in self.tag_list:
+                        t = t.strip("\n")
+                        if temp['title'].find(t) != -1:
+                            temp["tags"].append(t)
 
                 except (ValueError, TypeError) as e:
                     print("Error", e)
@@ -146,6 +161,7 @@ class PodcastRSSMDConverter:
             return post_list
         else:
             raise ValueError("Can't parse an empty URL. Please provide a valid URL.")
+
 
 
 def main(
@@ -173,10 +189,19 @@ def main(
             exists=True,
         ),
     ],
+    tag_file: Annotated[
+        Path | None,
+        Argument(
+            help="Existing file contaning list of tags",
+            file_okay=True,
+            dir_okay=False,
+            exists=True,
+        ),
+    ] = None,
 ):
 
     try:
-        prc = PodcastRSSMDConverter(rss_feed, jinja_template_file, output_dir)
+        prc = PodcastRSSMDConverter(rss_feed, jinja_template_file, output_dir, tag_file)
         print(f"Creating markdown files from:\t {rss_feed}")
         print(f"Using jinja2 template:\t {jinja_template_file}")
         print(f"Saving markdown files to:\t {output_dir}")

@@ -2,6 +2,7 @@
 date = "{{ item.published }}"
 draft = false
 title = "{{ item.title }}"
+tags = {{ item.tags }}
 +++
 <div align="center">
     {% raw %}{{<audio {% endraw %} src="{{ item.enclosure }}">{% raw %}}}{% endraw %}

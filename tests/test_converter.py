@@ -1,9 +1,11 @@
+import os
 import unittest
 from pathlib import Path
 
 from src.podcast_rss_md.podcast_rss_md import (
     InvalidOutputDirectoryException,
     InvalidRSSFeedException,
+    InvalidTagPathException,
     InvalidTemplatePathException,
     PodcastRSSMDConverter,
 )
@@ -11,6 +13,7 @@ from src.podcast_rss_md.podcast_rss_md import (
 TEMPLATE_FILE = "templates/hugo_post_template.jinja"
 RSS_FEED_FILE = Path("tests/rss_test.xml").absolute().as_uri()
 OUTPUT_DIR_VALUE = "tests/test_output"
+TAG_FILE_VALUE = Path("tests/tag_file.txt")
 
 
 class TestConverter(unittest.TestCase):
@@ -48,3 +51,27 @@ class TestConverter(unittest.TestCase):
         output_dir_value = "some output value"
         with self.assertRaises(InvalidOutputDirectoryException):
             prc = PodcastRSSMDConverter(RSS_FEED_FILE, TEMPLATE_FILE, output_dir_value)
+
+    def test_tag_file_fail(self):
+        tag_file_value = "blah"
+        with self.assertRaises(InvalidTagPathException):
+            prc = PodcastRSSMDConverter(
+                RSS_FEED_FILE, TEMPLATE_FILE, OUTPUT_DIR_VALUE, tag_file=tag_file_value
+            )
+
+    def test_process_success_with_tags(self):
+        prc = PodcastRSSMDConverter(
+            RSS_FEED_FILE, TEMPLATE_FILE, OUTPUT_DIR_VALUE, tag_file=TAG_FILE_VALUE
+        )
+        posts = prc.get_posts_details()
+        prc.process_posts(posts)
+        # todo check outputdir for expected outputs
+        tags = ["An Ancient Trap"]
+        # get files from output_dir
+        dir = os.listdir(OUTPUT_DIR_VALUE)
+        for f in dir:
+            file_path = Path(OUTPUT_DIR_VALUE,f)
+            with open(file_path) as post:
+                lines = post.readlines()
+                assert(tags[0] in lines[4])
+                return

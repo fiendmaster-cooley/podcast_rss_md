@@ -41,10 +41,6 @@ classifiers = [
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
 
-[project.urls]
-Homepage = "https://github.com/fiendmaster-cooley/podcast_rss_md"
-Repository = "https://github.com/fiendmaster-cooley/podcast_rss_md.git"
-Issues = "https://github.com/fiendmaster-cooley/podcast_rss_md/issues"
 
 
 dependencies = [
@@ -66,3 +62,8 @@ dependencies = [
 
 [project.scripts]
 podcast_rss_md = "podcast_rss_md.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fiendmaster-cooley/podcast_rss_md"
+Repository = "https://github.com/fiendmaster-cooley/podcast_rss_md.git"
+Issues = "https://github.com/fiendmaster-cooley/podcast_rss_md/issues"
