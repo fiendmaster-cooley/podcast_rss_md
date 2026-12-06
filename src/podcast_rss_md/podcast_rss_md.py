@@ -29,7 +29,7 @@ from urllib.parse import urlparse
 import feedparser
 from jinja2 import Template
 from markdownify import markdownify as md
-from typer import Argument, Option
+from typer import Argument
 
 RSS_ENTRY_FIELDS = [
     "title",
