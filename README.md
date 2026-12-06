@@ -3,7 +3,14 @@ A simple utility to create Markdown files from an RSS feed, which typically has 
 The converter rips through each entry in an RSS Feed using [FeedParser](https://github.com/kurtmckee/feedparser) and populates an object with the details of that entry. The object is then passed to a [Jinja2](https://jinja.palletsprojects.com/en/stable/) template to create a properly formatted Markdown file. Any HTML in the summary/description fields are then converted from HTML into Markdown compatible code using [Markdownify](https://github.com/matthewwithanm/python-markdownify).
 
 ## Installation
+### From Source
 The converter is easily installed from the source code using [pipx](https://pipx.pypa.io/stable/). The source code contains a sample template designed for using with the [Hugo](https://gohugo.io/documentation/) static site generator. While the utility was originally designed for Hugo, the system can use any Jinja2 template and provide it with the fields for an entry.
+
+### From Pipx
+`pipx install podcast_rss_md`
+
+### From Pip
+`pip3 install podcast_rss_md`
 
 ## Fields
 The following fields are populated by the converter:
