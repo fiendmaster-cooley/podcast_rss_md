@@ -22,6 +22,14 @@ The following fields are populated by the converter:
 
  These are by no means the entire set of fields available via the FeedParser library, but are sufficient for most needs. You are more than welcome to add more fields and logic into the converter.
 
+##  Tag File
+`podcast_rss_md` supports the creation of Hugo taxonomies by using the `tags` field.
+Tags are assigned based on the title of the RSS post.
+For episodes named something like `[title]-[podcast-series][episode number]`, the names in the `tag file` will be used to do an `in` match on the title field.
+For instance, if the episode is named `[title]-An Ancient Trap-[episode number]`, the tag file should contain an entry named `An Ancient Trap`. All RSS entries that have `An Ancient Trap` in the title, will automatically be tagged with `An Ancient Trap`.
+
+To use it, create a text file (a sample is located in the `tests` directory), enter your title matching terms, and include the `tag_file` location as the final argument.
+
 ## Usage
 ### Running from source
 Download the github repository. With pipx installed, run the following command in the project root:
