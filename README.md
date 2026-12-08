@@ -30,6 +30,20 @@ For instance, if the episode is named `[title]-An Ancient Trap-[episode number]`
 
 To use it, create a text file (a sample is located in the `tests` directory), enter your title matching terms, and include the `tag_file` location as the final argument.
 
+Full example of a `tag_file`:
+```
+An Ancient Trap
+Sacculina
+Neptune Scars
+Kill Shelter
+The Black
+The Black: Arrival
+The Black: Outbreak
+The Black: Evolution
+The Black: Oceania
+```
+
+
 ## Usage
 ### Running from source
 Download the github repository. With pipx installed, run the following command in the project root:
@@ -55,29 +69,6 @@ Rather than pointing to an RSS Feed located online and thus requiring network ac
 ## Caveats
 While [FeedParser](https://feedparser.readthedocs.io/en/latest/reference/) will provide the caller with dozens of entries, the converter makes use of only a small subset. Therefore, it would be preferable to have the converter provide all of the fields for a template, regardless of whether or not it needs them. Perhaps in the future, one will provide a simple text file containing the fields to populate from FeedParser's API.
 
-## Room for improvement
-The converter doesn't currently handle Hugo's [taxonomy](https://gohugo.io/content-management/taxonomies/). I didn't want to make the entire utility specific for Hugo, but it's quite simple to add logic into the base converter to populate the taxonomies based on elements in the RSS Entry. In the case of Shadowpublications.com, I used simple parsing rules to populate these tags.
-
-`book_names = [
- "An Ancient Trap",
- "Sacculina",
- "Neptune Scars",
- "Kill Shelter",
- "The Black",
- "The Black: Arrival",
- "The Black: Outbreak",
- "The Black: Evolution",
- "The Black: Oceania"
-]`
-
-`...`
-
-`for x in book_names:
-    if post.title.find(x) != -1:
-        temp["tags"] = [x]
-`
-
-Again, these are simple rules, but were sufficient for my needs.
 
 ## Why this utility exists
 After deciding to abandon WordPress for Hugo, I needed a mechanism to create static pages from every entry in my RSS Feeds.
