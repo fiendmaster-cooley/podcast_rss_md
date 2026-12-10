@@ -155,7 +155,7 @@ class PodcastRSSMDConverter:
                         temp[field] = getattr(entry, field, "")
                         if field == "summary":
                             temp[field] = md(temp[field])  # markdownify the description
-                        elif field == "enclosure":
+                        elif field == "enclosure" and len(entry.enclosures) > 0:
                             temp[field] = entry.enclosures[0].href
                     temp["tags"] = []
                     for t in self.tag_list:
