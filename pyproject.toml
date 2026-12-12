@@ -37,6 +37,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Intended Audience :: Other Audience",
+    "Topic :: File Formats",
+    "Topic :: Text Processing :: Markup",
+
 ]
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
