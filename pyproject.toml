@@ -41,6 +41,10 @@ classifiers = [
     "Topic :: File Formats",
     "Topic :: Text Processing :: Markdown",
     "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Utilities",
+    "Text Processing :: Markup",
+    "Text Processing :: Markup :: HTML",
+    "Text Processing :: Markup :: Markdown",
 ]
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
